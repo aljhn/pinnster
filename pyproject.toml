@@ -1,7 +1,7 @@
 [project]
 name = "pinnster"
 version = "0.0.1"
-description = "JAX PINN library"
+description = "Basic library for Physics-Informed Neural Networks (PINNs) in JAX"
 readme = "README.md"
 license = "MIT"
 authors = [
@@ -16,11 +16,6 @@ dependencies = [
     "optax>=0.2.8",
 ]
 
-[project.optional-dependencies]
-gpu = [
-    "jax[cuda13]>=0.11.2",
-]
-
 [build-system]
 requires = ["uv_build>=0.12.17,<0.13.0"]
 build-backend = "uv_build"
@@ -29,6 +24,12 @@ build-backend = "uv_build"
 dev = [
     "ruff>=0.17.0",
 ]
+gpu = [
+    "jax[cuda13]>=0.11.2",
+]
+
+[tool.uv]
+default-groups = ["dev"]
 
 [tool.ruff]
 line-length = 120
